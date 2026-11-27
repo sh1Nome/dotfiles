@@ -1,0 +1,37 @@
+{
+  "respectGitignore": true,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.*)"
+    ]
+  },
+  "defaultShell": "bash",
+  "statusLine": {
+    "type": "command",
+    "command": "sh ~/.claude/statusline.sh",
+    "padding": 2
+  },
+  "language": "japanese",
+  "feedbackSurveyRate": 0,
+  "alwaysThinkingEnabled": true,
+  "fastModePerSessionOptIn": true,
+  "autoUpdatesChannel": "latest",
+  "tui": "fullscreen",
+  "autoMemoryEnabled": false,
+  "disableAutoMode": "disable",
+  "theme": "dark",
+  "preferredNotifChannel": "terminal_bell",
+  "inputNeededNotifEnabled": false,
+  "agentPushNotifEnabled": false,
+  "disableDeepLinkRegistration": "disable",
+  "externalEditorContext": true,
+  "autoConnectIde": false,
+  "autoInstallIdeExtension": false,
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false
+}

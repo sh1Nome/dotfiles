@@ -48,13 +48,11 @@ capabilities:
 
               install -m 0644 "$SRC/statusline.sh" "$STATUSLINE"
 
-              # jq の * はキーを削除できないため、permissions.json を最後にマージし、
-              # サンドボックスでは不要・危険な個人設定の allow / defaultMode を空値で上書きする。
+              # sbx が起動時に用意した権限設定を個人設定で上書きしない。
               jq -n \
                 --slurpfile me   "$SRC/settings.json" \
                 --slurpfile base "$SETTINGS" \
-                --slurpfile perm "$SRC/permissions.json" \
-                '$me[0] * $base[0] * $perm[0]' \
+                '$me[0] * $base[0]' \
                 > "$SETTINGS.tmp"
               chmod 0644 "$SETTINGS.tmp"
               mv "$SETTINGS.tmp" "$SETTINGS"
