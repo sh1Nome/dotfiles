@@ -31,6 +31,7 @@ capabilities:
               SRC=/usr/local/share/claude-personal
               SETTINGS=/home/agent/.claude/settings.json
               STATUSLINE=/home/agent/.claude/statusline.sh
+              KEYBINDINGS=/home/agent/.claude/keybindings.json
               mkdir -p /home/agent/.claude
 
               i=0
@@ -56,3 +57,8 @@ capabilities:
                 > "$SETTINGS.tmp"
               chmod 0644 "$SETTINGS.tmp"
               mv "$SETTINGS.tmp" "$SETTINGS"
+
+              # 利用者が管理するキー設定を上書きしないようにする。
+              if [ ! -e "$KEYBINDINGS" ] && [ ! -L "$KEYBINDINGS" ]; then
+                install -m 0644 "$SRC/keybindings.json" "$KEYBINDINGS"
+              fi
