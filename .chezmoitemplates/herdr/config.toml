@@ -10,11 +10,16 @@ default_shell = "/bin/bash"
 
 [keys]
 prefix = "ctrl+g"
+copy_mode = "prefix+c"
 new_tab = "prefix+n"
+rename_tab = "prefix+r"
+resize_mode = []
 next_agent = "prefix+j"
 previous_agent = "prefix+k"
 next_tab = "prefix+l"
 previous_tab = "prefix+h"
+move_tab_next = "prefix+shift+l"
+move_tab_previous = "prefix+shift+h"
 navigate_workspace_down = "j"
 navigate_workspace_up = "k"
 focus_pane_left = []
