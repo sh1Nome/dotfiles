@@ -9,4 +9,7 @@ kits:
   - ./.config/sbx/kits/herdr
   - ./.config/sbx/kits/tgrep
   - docker.io/sbx/codex-sessions:latest
+  - docker.io/sbx/claude-mixin:latest
+  - docker.io/sbx/claude-sessions:latest
+  - ./.config/sbx/kits/claude-personal
   - docker.io/sbx/playwright:latest
