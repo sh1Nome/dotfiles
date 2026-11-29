@@ -43,7 +43,7 @@ capabilities:
               jq -n \
                 --slurpfile me   "$SRC/settings.json" \
                 --slurpfile base "$SETTINGS" \
-                '$me[0] * $base[0]' \
+                '$me[0] * $base[0] | .statusLine = $me[0].statusLine' \
                 > "$SETTINGS.tmp"
               chmod 0644 "$SETTINGS.tmp"
               mv "$SETTINGS.tmp" "$SETTINGS"
