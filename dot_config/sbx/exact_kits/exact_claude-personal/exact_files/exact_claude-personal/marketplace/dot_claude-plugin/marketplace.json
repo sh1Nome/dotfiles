@@ -1,0 +1,7 @@
+{
+  "name": "personal-kits",
+  "owner": { "name": "sh1Nome" },
+  "plugins": [
+    { "name": "personal-instructions", "source": "./plugins/personal-instructions" }
+  ]
+}

@@ -4,16 +4,6 @@ kind: mixin
 displayName: Personal Claude config
 requires: ["claude"]
 capabilities:
-  - type: com.docker.sandbox/agent-context@1
-    optional: true
-    config:
-      content: |
-{{ includeTemplate "AGENTS.md" . | indent 8 }}
-  - type: com.docker.sandbox/agent-context@2
-    optional: true
-    config:
-      content: |
-{{ includeTemplate "AGENTS.md" . | indent 8 }}
   - type: com.docker.sandbox/lifecycle@1
     config:
       install:
@@ -62,3 +52,14 @@ capabilities:
               if [ ! -e "$KEYBINDINGS" ] && [ ! -L "$KEYBINDINGS" ]; then
                 install -m 0644 "$SRC/keybindings.json" "$KEYBINDINGS"
               fi
+        - description: Install the personal Claude instructions plugin
+          user: agent
+          command:
+            - /usr/local/bin/claude
+            - plugin
+            - install
+            - personal-instructions
+            - --marketplace
+            - /usr/local/share/claude-personal/marketplace
+            - --scope
+            - user
