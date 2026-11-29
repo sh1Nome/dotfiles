@@ -1,6 +1,11 @@
 .copilot/permissions-config.json
 .copilot
 .config/opencode
+.claude/CLAUDE.md
+.claude/settings.json
+.claude/statusline.sh
+.codex/AGENTS.md
+.codex/config.toml
 .codex/rules/default.rules
 .config/wezterm
 .config/glab-cli/aliases.yml
