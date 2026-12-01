@@ -87,6 +87,15 @@ sbx run codex --kit sbx/gitlab --kit-arg gitlab.host=gitlab.example.com --kit-ar
 
 `gitlab.example.com` を実際のホスト名に置き換え、`sbx policy allow network` で接続先への通信を許可します。指定方法は `sbx policy allow network --help` で確認してください。
 
+### Herdr 連携のトラブルシューティング
+
+Herdr のペインで起動した Codex の実行シェルで `HERDR_ENV` が `1` にならない場合は、ホストで `sbx stop <サンドボックス名>` を実行してください。
+
+`sbx-herdr connect` でサンドボックスを Herdr に登録し、Herdr が接続している状態で停止すると、サンドボックスは自動で起動します。
+
+サンドボックスの起動後に Herdr のペインから Codex を起動すると、Codex の app-server が Herdr の環境変数を引き継ぎます。  
+Codex の実行シェルで `HERDR_ENV` が `1` になったことを確認してください。
+
 ## xfce4 設定の反映
 
 `chezmoi apply` だけでは xfce4 の設定は反映されません。
