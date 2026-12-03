@@ -7,3 +7,4 @@ RUN apt-get update \
 FROM scratch
 COPY --from=build /out/ /
 COPY files/codex-personal/ /usr/local/share/codex-personal/
+COPY --chmod=0755 files/codex-desk /usr/local/bin/codex-desk
