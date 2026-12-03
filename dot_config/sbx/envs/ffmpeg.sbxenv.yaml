@@ -10,5 +10,4 @@ workspace: ${{ env.args.workspace }}
 kits:
   - ../kits/codex-personal
   - ../kits/ffmpeg
-  - docker.io/sbx/playwright:latest
   - docker.io/sbx/codex-sessions:latest
