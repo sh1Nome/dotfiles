@@ -42,12 +42,13 @@ function threadChoices(snapshot) {
     .map((note, index) => {
       const replies = descendants(snapshot.notes, note.id).length - 1;
       const file = snapshot.files.find((entry) => entry.fileKey === note.fileKey);
-      if (!file || !note.anchor.preferred) throw new Error("Thread has no file or line");
-      const line = note.anchor.preferred.line;
+      const line = note.anchor.preferred?.line;
+      const hasLocation = file && line !== undefined && note.resolution !== "orphaned";
+      const location = hasLocation ? `${file.path}:${line}` : "No current location";
       const summary = note.summary.replace(/\s+/g, " ").trim();
       return {
         id: note.id,
-        label: `${index + 1}. ${file.path}:${line} — ${summary} (${replies} replies)`,
+        label: `${index + 1}. ${summary} (${replies} replies) — ${location}`,
       };
     });
 }
