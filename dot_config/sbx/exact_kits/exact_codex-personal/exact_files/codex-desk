@@ -1,2 +1,0 @@
-#!/bin/sh
-HERDR_DESK=1 exec codex --no-daemon "$@"
