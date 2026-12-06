@@ -17,6 +17,7 @@ help:
 	@echo "uninstall-rust   Uninstall Rust via rustup"
 	@echo "aqua-prune       Remove the aqua root directory"
 ifeq ($(UNAME_S),Linux)
+	@echo "update-sbx  Update Docker Sandboxes on Fedora"
 	@echo "install-keyd     Install keyd"
 	@echo "uninstall-keyd   Uninstall keyd"
 endif
@@ -83,7 +84,7 @@ aqua-prune:
 
 
 ifeq ($(UNAME_S),Linux)
-.PHONY: install-keyd uninstall-keyd
+.PHONY: install-keyd uninstall-keyd update-sbx
 
 KEYD_REPO ?= https://github.com/rvaiya/keyd.git
 KEYD_BUILD_DIR := .keyd-build
@@ -100,4 +101,12 @@ uninstall-keyd:
 	cd $(KEYD_BUILD_DIR) && sudo make uninstall
 	sudo systemctl daemon-reload
 	rm -rf ./$(KEYD_BUILD_DIR)
+
+update-sbx:
+	@set -eu; \
+	tmp_dir=$$(mktemp -d); \
+	trap 'rm -rf -- "$$tmp_dir"' EXIT; \
+	rpm_name="DockerSandboxes-linux-amd64-rockylinux8.rpm"; \
+	gh release download --repo docker/sbx-releases --pattern "$$rpm_name" --dir "$$tmp_dir"; \
+	sudo dnf upgrade "$$tmp_dir/$$rpm_name"
 endif
