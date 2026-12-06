@@ -10,30 +10,22 @@ default_shell = "/bin/bash"
 
 [keys]
 prefix = "ctrl+g"
+goto = "prefix+g"
 copy_mode = "prefix+c"
 new_tab = "prefix+n"
 rename_tab = "prefix+r"
 resize_mode = []
-next_agent = "prefix+j"
-previous_agent = "prefix+k"
+next_workspace = "prefix+j"
+previous_workspace = "prefix+k"
 next_tab = "prefix+l"
 previous_tab = "prefix+h"
 move_tab_next = "prefix+shift+l"
 move_tab_previous = "prefix+shift+h"
-navigate_workspace_down = "j"
-navigate_workspace_up = "k"
 focus_pane_left = []
 focus_pane_down = []
 focus_pane_up = []
 focus_pane_right = []
-navigate_pane_left = []
-navigate_pane_down = []
-navigate_pane_up = []
-navigate_pane_right = []
 
 [ui]
 agent_panel_sort = "priority"
 status_indicators = "symbols"
-
-[ui.toast]
-delivery = "herdr"
