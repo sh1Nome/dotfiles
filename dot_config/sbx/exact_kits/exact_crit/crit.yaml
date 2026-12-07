@@ -1,0 +1,28 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Crit HTML review
+capabilities:
+  - type: com.docker.sandbox/port@1
+    config:
+      name: crit
+      container: 47800
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - description: Configure Crit for local reviews and install agent skills
+          user: "agent"
+          command: |
+            set -eu
+            cd /home/agent
+            cat > .crit.config.json <<'JSON'
+            {
+              "host": "0.0.0.0",
+              "port": 47800,
+              "no_open": true,
+              "no_update_check": true,
+              "share_targets": []
+            }
+            JSON
+            crit install codex
+            crit install claude-code

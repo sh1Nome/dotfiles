@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# ホストのブラウザーから接続できるよう、Crit は 0.0.0.0 で待ち受ける。
+# CLI も同じアドレスに接続してレビューの完了を待つ。
+# プロキシは sandbox 内の Crit に接続できないため、CLI は直接接続する。
+proxy_exclusions=${NO_PROXY:-${no_proxy:-}}
+export NO_PROXY="${proxy_exclusions:+$proxy_exclusions,}0.0.0.0"
+export CRIT_ALLOW_UNAUTHENTICATED_NETWORK=1
+exec /usr/local/libexec/crit "$@"
