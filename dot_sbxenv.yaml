@@ -2,10 +2,6 @@ schemaVersion: "1"
 agent: codex
 workspace: ${{ env.projectDir }}
 
-ports:
-  - sandbox: 47800
-    host: 47800
-
 kits:
   - ./.config/sbx/kits/codex-personal
   - ./.config/sbx/kits/git-personal
