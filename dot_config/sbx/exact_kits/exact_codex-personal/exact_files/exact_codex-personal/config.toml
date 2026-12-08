@@ -2,8 +2,7 @@
 auto_recap = false
 status_line = ["run-state", "model-with-reasoning", "fast-mode", "permissions", "approval-mode", "five-hour-limit", "weekly-limit"]
 
-notifications = true
-notification_method = "bel"
+notifications = false
 notification_condition = "always"
 
 [tui.keymap.editor]

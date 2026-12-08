@@ -26,7 +26,7 @@
   "autoMemoryEnabled": false,
   "disableAutoMode": "disable",
   "theme": "dark",
-  "preferredNotifChannel": "terminal_bell",
+  "preferredNotifChannel": "notifications_disabled",
   "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": false,
   "disableDeepLinkRegistration": "disable",
