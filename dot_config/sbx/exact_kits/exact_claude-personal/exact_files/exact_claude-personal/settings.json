@@ -1,5 +1,6 @@
 {
   "respectGitignore": true,
+  "enableArtifact": false,
   "attribution": {
     "commit": "",
     "pr": ""
