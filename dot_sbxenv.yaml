@@ -5,7 +5,6 @@ workspace: ${{ env.projectDir }}
 kits:
   - ./.config/sbx/kits/codex-personal
   - ./.config/sbx/kits/git-personal
-  - ./.config/sbx/kits/hunk
   - ./.config/sbx/kits/crit
   - ./.config/sbx/kits/herdr
   - ./.config/sbx/kits/tgrep

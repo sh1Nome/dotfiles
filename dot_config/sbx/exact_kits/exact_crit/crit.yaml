@@ -5,8 +5,24 @@ displayName: Crit HTML review
 capabilities:
   - type: com.docker.sandbox/port@1
     config:
-      name: crit
+      name: crit-47800
       container: 47800
+  - type: com.docker.sandbox/port@1
+    config:
+      name: crit-47801
+      container: 47801
+  - type: com.docker.sandbox/port@1
+    config:
+      name: crit-47802
+      container: 47802
+  - type: com.docker.sandbox/port@1
+    config:
+      name: crit-47803
+      container: 47803
+  - type: com.docker.sandbox/port@1
+    config:
+      name: crit-47804
+      container: 47804
   - type: com.docker.sandbox/lifecycle@1
     config:
       install:
@@ -18,7 +34,6 @@ capabilities:
             cat > .crit.config.json <<'JSON'
             {
               "host": "0.0.0.0",
-              "port": 47800,
               "no_open": true,
               "no_update_check": true,
               "share_targets": []
