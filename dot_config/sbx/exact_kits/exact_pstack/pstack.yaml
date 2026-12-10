@@ -1,0 +1,23 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: pstack
+description: Agent skills from backnotprop/pstack.
+capabilities:
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - description: Register pstack skills for Codex and Claude Code
+          user: agent
+          command: |
+            set -eu
+            for destination in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
+              mkdir -p "$destination"
+              for entry in /usr/local/share/pstack/skills/*/SKILL.md; do
+                skill=${entry%/SKILL.md}
+                target="$destination/${skill##*/}"
+                if [ "$(readlink "$target")" != "$skill" ]; then
+                  ln -sT "$skill" "$target"
+                fi
+              done
+            done
