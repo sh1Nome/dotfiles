@@ -1,6 +1,17 @@
 schemaVersion: "1"
 agent: codex
-workspace: ${{ env.projectDir }}
+workspace: {{ "${{ env.projectDir }}" }}
+
+mcp:
+  servers:
+    - name: crit-ports
+{{- if eq .chezmoi.os "windows" }}
+      command: C:/msys64/usr/bin/bash.exe
+{{- else }}
+      command: /bin/sh
+{{- end }}
+      args:
+        - {{ "${{ env.fileDir }}" }}/.config/sbx/crit-ports.sh
 
 kits:
   - ./.config/sbx/kits/codex-personal
