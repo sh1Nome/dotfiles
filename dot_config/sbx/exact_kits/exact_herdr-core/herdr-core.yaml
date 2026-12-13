@@ -1,0 +1,8 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Herdr Core over SSH
+capabilities:
+  - type: com.docker.sandbox/agent-skill@1
+    config:
+      path: /usr/local/share/herdr-core/skills/herdr-core
