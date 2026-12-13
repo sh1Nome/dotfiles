@@ -1,0 +1,5 @@
+{{- if eq .chezmoi.os "windows" -}}
+shell = [{{ printf "%s/AppData/Roaming/herdr-core/start_ucrt64.cmd" (.chezmoi.homeDir | replace "\\" "/") | toJson }}]
+{{- else -}}
+shell = ["/bin/bash"]
+{{- end }}

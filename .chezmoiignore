@@ -9,6 +9,7 @@ Makefile
 .config/fcitx5
 .config/nvim
 .config/herdr
+.config/herdr-core
 .config/dunst
 .config/xfce4
 .config/autostart
@@ -17,6 +18,9 @@ Makefile
 {{- end }}
 
 {{- if eq .chezmoi.os "linux" }}
+.local/bin/hc
+.local/bin/herdr-app
+.local/bin/herdr-core
 .config/xfce4/xfconf/xfce-perchannel-xml/displays.xml
 .config/xfce4/xfconf/xfce-perchannel-xml/pointers.xml
 .config/xfce4/desktop

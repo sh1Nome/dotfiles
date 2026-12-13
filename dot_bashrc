@@ -203,6 +203,40 @@ sbx-herdr() {
     esac
 }
 
+sbx-herdr-app() {
+    local machines sandboxes names name targets
+
+    if [[ $# != 1 || ( $1 != connect && $1 != disconnect ) ]]; then
+        printf 'Usage: sbx-herdr-app {connect|disconnect}\n' >&2
+        return 2
+    fi
+
+    machines=$(hc machine ls --json) || return
+    sandboxes=$(jq -c '[.machines[] | select(
+        (.via != true) and (.network != true) and (.target | endswith(".sbx"))
+    )]' <<< "$machines") || return
+    case $1 in
+        connect)
+            names=$(sbx ls -q) || return
+            targets=$(jq -br '.[].target' <<< "$sandboxes") || return
+            sbx setup ssh || return
+            while IFS= read -r name; do
+                name=${name%$'\r'}
+                [[ -n $name ]] || continue
+                grep -Fxq -- "$name.sbx" <<< "$targets" && continue
+                hc machine add -- "$name.sbx" || return
+            done <<< "$names"
+            ;;
+        disconnect)
+            names=$(jq -br '.[].name' <<< "$sandboxes") || return
+            while IFS= read -r name; do
+                [[ -n $name ]] || continue
+                hc machine rm -- "$name" || return
+            done <<< "$names"
+            ;;
+    esac
+}
+
 sbx-ffmpeg() {
     local workspace=$PWD
     if command -v cygpath >/dev/null 2>&1; then
