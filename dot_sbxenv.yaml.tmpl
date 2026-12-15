@@ -12,6 +12,15 @@ mcp:
 {{- end }}
       args:
         - {{ "${{ env.fileDir }}" }}/.config/sbx/crit-ports.sh
+    - name: tgrep
+{{- if eq .chezmoi.os "windows" }}
+      command: C:/msys64/usr/bin/bash.exe
+{{- else }}
+      command: /bin/sh
+{{- end }}
+      args:
+        - "{{ "${{ env.fileDir }}" }}/.config/sbx/tgrep-mcp.sh"
+        - "{{ "${{ env.projectDir }}" }}"
 
 kits:
   - ./.config/sbx/kits/codex-personal
@@ -19,7 +28,6 @@ kits:
   - ./.config/sbx/kits/pstack
   - ./.config/sbx/kits/crit
   - ./.config/sbx/kits/herdr
-  - ./.config/sbx/kits/tgrep
   - docker.io/sbx/codex-sessions:latest
   - docker.io/sbx/claude-mixin:latest
   - docker.io/sbx/claude-sessions:latest
