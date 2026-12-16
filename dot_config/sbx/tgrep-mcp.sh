@@ -40,7 +40,7 @@ search() {
 
     # 先頭がハイフンの検索パターンをオプションとして解釈させない。
     MSYS2_ARG_CONV_EXCL='--regexp=' timeout 15 tgrep \
-        --color never --line-number --with-filename --regexp="$1" -- .
+        --vimgrep --smart-case --hidden --color=never --regexp="$1" -- .
 }
 
 while IFS= read -r request; do
