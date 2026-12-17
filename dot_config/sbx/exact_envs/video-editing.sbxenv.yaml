@@ -9,5 +9,6 @@ workspace: ${{ env.args.workspace }}
 
 kits:
   - ../kits/codex-personal
-  - ../kits/ffmpeg
+  - ../kits/video-editing
+  - ../kits/herdr
   - docker.io/sbx/codex-sessions:latest

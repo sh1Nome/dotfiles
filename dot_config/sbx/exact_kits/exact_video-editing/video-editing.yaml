@@ -1,0 +1,9 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Video Editing
+description: FFmpeg, ffprobe, OpenAI Whisper large-v3, and Japanese fonts for editing videos.
+capabilities:
+  - type: com.docker.sandbox/agent-skill@1
+    config:
+      path: /usr/local/share/video-editing/skills/create-short-video

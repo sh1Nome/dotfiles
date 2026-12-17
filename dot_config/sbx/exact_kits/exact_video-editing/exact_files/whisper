@@ -1,0 +1,5 @@
+#!/bin/sh
+exec /opt/whisper/bin/whisper --model /opt/whisper/large-v3.pt \
+    --device cpu --fp16 False --threads 4 --language ja \
+    --beam_size None --temperature_increment_on_fallback None \
+    --condition_on_previous_text False --output_format json "$@"

@@ -203,11 +203,11 @@ sbx-herdr() {
     esac
 }
 
-sbx-ffmpeg() {
+sbx-video-editing() {
     local workspace=$PWD
     if command -v cygpath >/dev/null 2>&1; then
         workspace=$(cygpath -m "$workspace") || return
     fi
-    sbx env run "$HOME/.config/sbx/envs/ffmpeg.sbxenv.yaml" \
+    sbx env run "$HOME/.config/sbx/envs/video-editing.sbxenv.yaml" \
         --env-arg "workspace=$workspace"
 }
