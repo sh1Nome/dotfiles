@@ -192,7 +192,7 @@ sbx-herdr() {
             done
             ;;
         disconnect)
-            ids=$(jq -r '.[].id' <<< "$machines") || return
+            ids=$(jq -br '.[].id' <<< "$machines") || return
             mapfile -t entries <<< "$ids"
             for id in "${entries[@]}"; do
                 [[ -n $id ]] || continue
