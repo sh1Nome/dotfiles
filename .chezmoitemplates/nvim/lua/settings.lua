@@ -52,7 +52,7 @@ vim.api.nvim_set_hl(0, "Pmenu", { bg = "none" }) -- ポップアップメニュ�
 vim.api.nvim_set_hl(0, "Visual", { fg = "#000000", bg = "#CC6600" }) -- ビジュアルモード選択時のハイライト
 vim.api.nvim_create_autocmd("TextYankPost", { -- ヤンクした範囲をハイライト
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
