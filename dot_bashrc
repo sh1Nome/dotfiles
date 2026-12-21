@@ -171,34 +171,43 @@ sbx-skills-refresh() {
 
 sbx-herdr() {
     local machines names name targets ids id
-    local -a entries
+    local -a sandboxes=() entries
 
     if [[ $# != 1 || ( $1 != connect && $1 != disconnect ) ]]; then
         printf 'Usage: sbx-herdr {connect|disconnect}\n' >&2
         return 2
     fi
 
+    names=$(sbx ls -q) || return
+    while IFS= read -r name; do
+        name=${name%$'\r'}
+        [[ -n $name ]] && sandboxes+=("$name")
+    done <<< "$names"
+    if [[ $1 == connect && ${#sandboxes[@]} -gt 0 ]]; then
+        sbx stop "${sandboxes[@]}" || return
+    fi
+
     machines=$(herdr machine list --json) || return
     case $1 in
         connect)
-            names=$(sbx ls -q) || return
-            targets=$(jq -r '.[].target' <<< "$machines") || return
+            targets=$(jq -br '.[].target' <<< "$machines") || return
             sbx setup ssh || return
-            mapfile -t entries <<< "$names"
-            for name in "${entries[@]}"; do
-                [[ -n $name ]] || continue
+            for name in "${sandboxes[@]}"; do
                 grep -Fxq -- "$name.sbx" <<< "$targets" && continue
                 herdr machine add "$name.sbx" || return
             done
             ;;
         disconnect)
-            ids=$(jq -br '.[].id' <<< "$machines") || return
+            ids=$(jq -br '.[] | select(.target | endswith(".sbx")) | .id' <<< "$machines") || return
             mapfile -t entries <<< "$ids"
             for id in "${entries[@]}"; do
                 [[ -n $id ]] || continue
                 herdr machine remove "$id" || return
             done
-            sbx setup ssh remove
+            sbx setup ssh remove || return
+            if (( ${#sandboxes[@]} )); then
+                sbx stop "${sandboxes[@]}"
+            fi
             ;;
     esac
 }
