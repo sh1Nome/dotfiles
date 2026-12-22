@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Install VSCode extensions
 
 # Check if code command exists
