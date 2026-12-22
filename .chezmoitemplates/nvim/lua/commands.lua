@@ -3,11 +3,6 @@
 local function pandoc_to_clipboard(opts)
 	local format = opts.fargs[1]
 
-	if not format or format == "" then
-		vim.notify("Usage: PandocToClipboard <format>", vim.log.levels.ERROR)
-		return
-	end
-
 	-- Get the range of lines
 	local start_line = opts.line1
 	local end_line = opts.line2

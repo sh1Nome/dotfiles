@@ -1,4 +1,4 @@
-.PHONY: help build-zk install-zk uninstall-zk mkdir-local-bin install-neovim uninstall-neovim install-rust uninstall-rust aqua-prune
+.PHONY: help install-zk uninstall-zk mkdir-local-bin install-neovim uninstall-neovim install-rust uninstall-rust aqua-prune
 
 UNAME_S := $(shell uname -s)
 
