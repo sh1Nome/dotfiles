@@ -1,0 +1,4 @@
+[features]
+codex_git_commit = false
+memories = false
+external_agent_memory_import = false

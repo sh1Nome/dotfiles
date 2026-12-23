@@ -12,23 +12,29 @@
     ]
   },
   "defaultShell": "bash",
+{{- if .sandbox }}
   "statusLine": {
     "type": "command",
     "command": "sh ~/.claude/statusline.sh",
     "padding": 2
   },
+{{- end }}
   "language": "japanese",
   "feedbackSurveyRate": 0,
   "alwaysThinkingEnabled": true,
   "fastModePerSessionOptIn": true,
   "autoUpdatesChannel": "latest",
+{{- if .sandbox }}
   "tui": "fullscreen",
+{{- end }}
   "autoMemoryEnabled": false,
   "disableAutoMode": "disable",
   "theme": "dark",
+{{- if .sandbox }}
   "preferredNotifChannel": "notifications_disabled",
   "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": false,
+{{- end }}
   "disableDeepLinkRegistration": "disable",
   "externalEditorContext": true,
   "autoConnectIde": false,

@@ -3,7 +3,6 @@ auto_recap = false
 status_line = ["run-state", "model-with-reasoning", "fast-mode", "permissions", "approval-mode", "five-hour-limit", "weekly-limit"]
 
 notifications = false
-notification_condition = "always"
 
 [tui.keymap.editor]
 insert_newline = ["ctrl-j", "ctrl-m", "enter", "shift-enter", "alt-enter", "ctrl-enter"]
@@ -14,5 +13,4 @@ page_down = []
 half_page_up = ["page-up"]
 half_page_down = ["page-down"]
 
-[features]
-codex_git_commit = false
+{{ template "codex/config.toml" . -}}
