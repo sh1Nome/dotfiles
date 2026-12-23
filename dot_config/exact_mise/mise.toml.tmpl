@@ -17,26 +17,9 @@
 "core:node" = "latest"
 "core:python" = "latest"
 
-"aqua:LuaLS/lua-language-server" = "latest"
-"go:golang.org/x/tools/gopls" = "latest"
-"npm:typescript-language-server" = "latest"
-"npm:pyright" = "latest"
-"github:clangd/clangd" = "latest"
-"aqua:JohnnyMorganz/StyLua" = "latest"
-"npm:sql-formatter" = "latest"
-"npm:prettier" = "latest"
-
 "aqua:tsl0922/ttyd" = "latest"
 "aqua:charmbracelet/vhs" = "latest"
 "github:aquaproj/aqua" = "latest"
-{{- end }}
-
-{{- if not .miseMinimal }}
-[tools."http:jdtls"]
-version = "latest"
-url = "https://download.eclipse.org/jdtls/snapshots/jdt-language-server-{{ "{{" }} version {{ "}}" }}.tar.gz"
-version_list_url = "https://download.eclipse.org/jdtls/snapshots/latest.txt"
-version_regex = 'jdt-language-server-(.+)\.tar\.gz'
 {{- end }}
 
 [settings.python]

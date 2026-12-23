@@ -8,23 +8,7 @@ vim.keymap.set("n", "<leader>t", function()
 end, { desc = "Align a markdown table" }) -- マークダウンのテーブルを整形
 
 -- VSCode Neovimとの競合回避
-if vim.g.vscode then
-	local vscode = require("vscode")
-	-- VSCode Neovim用のLSPキーマップ
-	-- gd, KはVSCode Neovimでデフォルトで使えるため未設定
-	vim.keymap.set("n", "gr", function()
-		vscode.call("editor.action.referenceSearch.trigger")
-	end, { desc = "References" })
-else
-	-- LSPキーマップ
-	vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Goto Definition" })
-	vim.keymap.set("n", "gr", function()
-		require("mini.extra").pickers.lsp({ scope = "references" })
-	end, { desc = "References" })
-	vim.keymap.set("n", "K", function()
-		vim.lsp.buf.hover({ border = "single" })
-	end, { desc = "Hover or show diagnostics" })
-
+if not vim.g.vscode then
 	-- floatmemoを開く
 	vim.keymap.set("n", "<leader>m", function()
 		require("floatmemo").toggle()

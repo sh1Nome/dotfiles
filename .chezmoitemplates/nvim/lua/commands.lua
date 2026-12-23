@@ -99,42 +99,8 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- プラグインのロードを待つコマンド群
--- laterではキューに登録した順に処理を実行するため、init.luaのrequire順に従い、
--- plugins.luaのプラグイン追加とlang.luaのlsp_actionsの構築が先に完了する
 require("plugins").later(function()
-	local lsp_actions = require("lang").lsp_actions
 	local yank_file_path = require("yank-file-path")
-
-	-- Lコマンド定義
-	vim.api.nvim_create_user_command("L", function(opts)
-		local action = opts.args
-		if action == "" then
-			vim.notify(
-				"Usage: :L <action>\nAvailable actions: " .. table.concat(vim.tbl_keys(lsp_actions), ", "),
-				vim.log.levels.INFO
-			)
-			return
-		end
-		if lsp_actions[action] then
-			lsp_actions[action]()
-		else
-			vim.notify("Unknown action: " .. action, vim.log.levels.ERROR)
-		end
-	end, {
-		nargs = "?",
-		complete = function(_, cmd, _)
-			-- コマンド行から「:L 」の後の入力文字列を抽出
-			local input = cmd:match("^%s*L%s+(%S*)$") or ""
-			local actions = vim.tbl_keys(lsp_actions)
-			if input == "" then
-				return actions
-			end
-			return vim.tbl_filter(function(action)
-				-- 入力で始まるアクション名をフィルタリング
-				return action:find("^" .. input)
-			end, actions)
-		end,
-	})
 
 	local function get_yank_file_path_options(opts)
 		if opts.range == 0 then

@@ -50,11 +50,6 @@ if not vim.g.vscode then
 		map.setup({
 			integrations = {
 				map.gen_integration.builtin_search(),
-				-- 情報量を抑え、問題に直結するレベルだけ表示する。
-				map.gen_integration.diagnostic({
-					error = "DiagnosticFloatingError",
-					warn = "DiagnosticFloatingWarn",
-				}),
 				-- MiniDiffSign*は配色によって色が定義されないため、標準のDiff*を使う。
 				map.gen_integration.diff({
 					add = "DiffAdd",
@@ -140,7 +135,6 @@ if not vim.g.vscode then
 		require("mini.completion").setup() -- 補完
 		require("mini.cmdline").setup() -- コマンドライン
 		require("mini.trailspace").setup() -- 末尾の空白をハイライト
-		require("mini.extra").setup() -- 追加
 		require("mini.git").setup() -- `:Git`コマンドを追加
 		require("mini.pairs").setup({
 			mappings = {
@@ -191,14 +185,12 @@ if not vim.g.vscode then
 			end),
 		})
 
-		-- プラグイン一括追加: 自作, LSP, フォーマッタ, ピッカー
+		-- プラグイン一括追加
 		add({
 			"https://github.com/sh1Nome/mini-pick-preview.nvim",
 			"https://github.com/sh1Nome/mini-pick-tgrep.nvim",
 			"https://github.com/sh1Nome/floatmemo.nvim",
 			"https://github.com/sh1Nome/floatcli.nvim",
-			"https://github.com/neovim/nvim-lspconfig",
-			"https://github.com/stevearc/conform.nvim",
 			"https://github.com/zk-org/zk-nvim",
 			"https://github.com/itchyny/vim-qfedit",
 		})
