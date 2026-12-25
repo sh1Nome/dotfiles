@@ -1,0 +1,28 @@
+{{ if eq .chezmoi.os "windows" -}}
+working-dir = {{ printf "%s/AppData/Local/herdr-terminal" (.chezmoi.homeDir | replace "\\" "/") | toJson }}
+
+{{ end -}}
+[fonts]
+family = "Noto Sans Mono CJK JP"
+size = 14
+regular = { weight = 400 }
+bold = { weight = 700 }
+italic = { weight = 400 }
+bold-italic = { weight = 700 }
+
+[navigation]
+mode = "Plain"
+use-split = false
+open-config-with-split = false
+
+[bell]
+audio = false
+
+[shell]
+{{ if eq .chezmoi.os "windows" -}}
+program = "cmd.exe"
+args = ["/d", "/c", '.\start_ucrt64.cmd']
+{{ else -}}
+program = "bash"
+args = ["-i", "-c", "exec herdr"]
+{{ end -}}

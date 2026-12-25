@@ -16,7 +16,7 @@ Neovim のキーマップでは leader キーに続けて使うキーを1文字�
 * chezmoi
 * mise
 * Noto Sans Mono CJK
-* Alacritty
+* Rio Terminal
 * MSYS2（Windows の場合）
 * make（Windows では MSYS2 の ucrt64/mingw-w64-ucrt-x86_64-make を使用）
 
