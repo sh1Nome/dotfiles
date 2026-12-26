@@ -17,6 +17,7 @@ help:
 	@echo "uninstall-rust   Uninstall Rust via rustup"
 	@echo "aqua-prune       Remove the aqua root directory"
 ifeq ($(UNAME_S),Linux)
+	@echo "update-rio       Install or update Rio for X11 on Fedora"
 	@echo "update-sbx  Install or update Docker Sandboxes on Fedora"
 	@echo "install-keyd     Install keyd"
 	@echo "uninstall-keyd   Uninstall keyd"
@@ -84,7 +85,7 @@ aqua-prune:
 
 
 ifeq ($(UNAME_S),Linux)
-.PHONY: install-keyd uninstall-keyd update-sbx
+.PHONY: install-keyd uninstall-keyd update-rio update-sbx
 
 KEYD_REPO ?= https://github.com/rvaiya/keyd.git
 KEYD_BUILD_DIR := .keyd-build
@@ -102,13 +103,17 @@ uninstall-keyd:
 	sudo systemctl daemon-reload
 	rm -rf ./$(KEYD_BUILD_DIR)
 
-update-sbx:
+update-rio: RELEASE_REPO := raphamorim/rio
+update-rio: RPM_PATTERN = rioterm-*.$$(uname -m)_x11.rpm
+update-sbx: RELEASE_REPO := docker/sbx-releases
+update-sbx: RPM_PATTERN := DockerSandboxes-linux-amd64-rockylinux8.rpm
+
+update-rio update-sbx:
 	@set -eu; \
 	tmp_dir=$$(mktemp -d); \
 	trap 'rm -rf -- "$$tmp_dir"' EXIT; \
-	rpm_name="DockerSandboxes-linux-amd64-rockylinux8.rpm"; \
-	gh release download --repo docker/sbx-releases --pattern "$$rpm_name" --dir "$$tmp_dir"; \
-	rpm_path="$$tmp_dir/$$rpm_name"; \
+	rpm_path="$$tmp_dir/package.rpm"; \
+	gh release download --repo $(RELEASE_REPO) --pattern "$(RPM_PATTERN)" --output "$$rpm_path"; \
 	package_name=$$(rpm -qp --queryformat '%{NAME}' "$$rpm_path"); \
 	if rpm -q --quiet "$$package_name"; then \
 	    sudo dnf upgrade "$$rpm_path"; \
