@@ -35,68 +35,138 @@ vim.api.nvim_create_user_command("PandocToClipboard", pandoc_to_clipboard, {
 	range = true,
 })
 
---- カレントバッファを指定形式に変換してブラウザで開く
-local md_preview_formats = { "html5", "revealjs" }
+---@type { pane_id: string, terminal_id: string, markdown_path: string }?
+local preview
 
---- @param opts table ユーザーコマンドのオプション（fargs を含む）
-local function md_preview(opts)
-	local format = opts.fargs[1] or "html5"
+--- @param subcommand "split"|"run"|"get"|"close"
+--- @param ... string
+--- @return { ok: boolean, result?: table, error?: table } response
+local function herdr_pane(subcommand, ...)
+	local job = vim.system({ "herdr", "pane", subcommand, ... }, { text = true }):wait(1000)
+	if job.code ~= 0 then
+		local err = vim.json.decode(job.stderr).error
+		-- 手動で閉じたペインは次回開き直せるように、エラーとして扱わない。
+		if err.code == "pane_not_found"
+			and (subcommand == "get" or subcommand == "close")
+		then
+			return { ok = false, error = err }
+		end
+		error("Herdr pane " .. subcommand .. " failed: " .. err.message)
+	end
 
-	if not vim.tbl_contains(md_preview_formats, format) then
-		vim.notify("Unknown format: " .. format, vim.log.levels.ERROR)
+	-- pane run は成功時に JSON を出力しない。
+	if subcommand == "run" then
+		return { ok = true }
+	end
+	local result = vim.json.decode(job.stdout).result
+	if type(result) ~= "table" then
+		error("Invalid response from herdr pane " .. subcommand)
+	end
+	return { ok = true, result = result }
+end
+
+local function validate_pane(pane)
+	if not pane or type(pane.pane_id) ~= "string" or not pane.pane_id:match("^w%w+:p%w+$") then
+		error("Invalid pane ID from Herdr")
+	end
+	if type(pane.terminal_id) ~= "string" or pane.terminal_id == "" then
+		error("Invalid terminal ID from Herdr")
+	end
+	return pane
+end
+
+--- @return string? markdown_path
+local function close_preview_and_get_markdown_path()
+	if not preview then
 		return
 	end
 
-	local lines = vim.fn.getline(1, "$")
-	local input_text = table.concat(lines, "\n")
-	local output_file = vim.fn.stdpath("data") .. "/preview.html"
+	local response = herdr_pane("get", preview.pane_id)
+	if not response.ok then
+		preview = nil
+		return
+	end
+	local pane = validate_pane(response.result.pane)
+	if pane.pane_id ~= preview.pane_id or pane.terminal_id ~= preview.terminal_id then
+		preview = nil
+		return
+	end
 
-	local resource_path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":h")
-
-	vim.system({
-		"pandoc",
-		"--standalone",
-		"--embed-resources",
-		"--resource-path",
-		resource_path,
-		"-f",
-		"markdown",
-		"-t",
-		format,
-	}, { stdin = input_text }, function(result)
-		vim.schedule(function()
-			if result.code ~= 0 then
-				vim.notify("pandoc error: " .. result.stderr, vim.log.levels.ERROR)
-				return
-			end
-
-			local f = io.open(output_file, "w")
-			if not f then
-				vim.notify("Failed to write preview file", vim.log.levels.ERROR)
-				return
-			end
-			f:write(result.stdout)
-			f:close()
-
-			local _, err = vim.ui.open(output_file)
-			if err then
-				vim.notify("Failed to open browser: " .. err, vim.log.levels.ERROR)
-			end
-		end)
-	end)
+	local markdown_path = preview.markdown_path
+	local closed = herdr_pane("close", preview.pane_id)
+	preview = nil
+	if closed.ok then
+		return markdown_path
+	end
 end
 
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = "markdown",
+local function run_preview(action)
+	local ok, err = pcall(action)
+	if not ok then
+		vim.notify(err, vim.log.levels.ERROR)
+	end
+end
+
+local function toggle_preview()
+	if (vim.env.HERDR_PANE_ID or "") == "" then
+		vim.notify("Run :ToggleMarkdownPreview inside Herdr")
+		return
+	end
+	for _, tool in ipairs({ "herdr", "glow" }) do
+		if vim.fn.executable(tool) == 0 then
+			vim.notify(tool .. " is required", vim.log.levels.ERROR)
+			return
+		end
+	end
+
+	local markdown_path = vim.api.nvim_buf_get_name(0)
+	if vim.bo.buftype ~= "" or markdown_path == "" or vim.fn.filereadable(markdown_path) == 0
+		or vim.fn.getftype(vim.fn.resolve(markdown_path)) ~= "file"
+	then
+		vim.notify("Open a readable Markdown file")
+		return
+	end
+
+	if close_preview_and_get_markdown_path() == markdown_path then
+		return
+	end
+	if vim.bo.modified then
+		vim.notify("Previewing the last saved version")
+	end
+
+	local response = herdr_pane("split", "--current", "--direction", "right", "--no-focus",
+		"--cwd", vim.fn.fnamemodify(markdown_path, ":h"),
+		"--env", "MD_PREVIEW_FILE=" .. vim.fn.fnamemodify(markdown_path, ":t"),
+		-- CHERE_INVOKING が未設定だと、MSYS2 のログイン時に --cwd の指定先からホームへ移動する。
+		"--env", "CHERE_INVOKING=1"
+	)
+	local pane = validate_pane(response.result.pane)
+	if pane.pane_id == vim.env.HERDR_PANE_ID then
+		error("Invalid pane ID from Herdr")
+	end
+	-- 起動に失敗してシェルだけが残っても、次回この専用ペインを閉じられるようにする。
+	preview = { pane_id = pane.pane_id, terminal_id = pane.terminal_id, markdown_path = markdown_path }
+	herdr_pane("run", pane.pane_id, 'exec glow -t "./$MD_PREVIEW_FILE"')
+end
+
+vim.api.nvim_create_autocmd("VimLeavePre", {
 	callback = function()
-		vim.api.nvim_buf_create_user_command(0, "MdPreview", md_preview, {
-			nargs = "?",
-			complete = function()
-				return md_preview_formats
-			end,
-		})
+		run_preview(close_preview_and_get_markdown_path)
 	end,
 })
+
+vim.api.nvim_create_user_command("ToggleMarkdownPreview", function()
+	if vim.bo.filetype ~= "markdown" then
+		vim.notify("Open a Markdown buffer to start a preview")
+		run_preview(close_preview_and_get_markdown_path)
+		return
+	end
+	if vim.g.vscode then
+		require("vscode").call("markdown.showPreviewToSide")
+		return
+	end
+	run_preview(toggle_preview)
+end, { desc = "Toggle Markdown preview" })
 
 -- プラグインのロードを待つコマンド群
 require("plugins").later(function()
