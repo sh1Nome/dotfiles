@@ -20,3 +20,5 @@ AppData/Roaming/Zellij
 .local/bin/claude
 {{- end }}
 .local/share/claude
+
+.config/zk
